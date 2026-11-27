@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191C18">
+  <meta name="description" content="A precise, visual CSS animation workspace. Create, tune, and export motion for the web.">
+  <title>STILLFORM Motion — CSS animation studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C4F66A'/%3E%3Cpath d='M8 9h16v4H12v3h12v7H8v-4h12v-1H8z' fill='%23191C18'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html" aria-label="Stillform Motion home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>STILLFORM<span class="brand-product">Motion</span></span></a>
+    <div class="header-center"><span class="status-dot"></span> Your motion workspace <span class="version">V 1.0</span></div>
+    <div class="header-actions"><span class="local-status" id="save-status">Saved on this device</span><button class="button subtle" id="help-button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><span data-icon="keyboard"></span></button><button class="button primary" id="export-button"><span data-icon="download"></span> Export CSS</button></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="library panel" aria-label="Animation library">
+      <div class="panel-heading"><div><span class="eyebrow">YOUR STARTING POINT</span><h1>Motion library <span id="total-count">30</span></h1></div></div>
+      <div class="library-tools"><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Find an animation…" autocomplete="off" aria-label="Search animations"><kbd>/</kbd></label><div class="library-tabs" role="group" aria-label="Preset collection"><button class="active" id="all-tab" aria-pressed="true">All presets <span id="all-count">30</span></button><button id="favorites-tab" aria-pressed="false"><span data-icon="star"></span> Favorites <span id="favorite-count">0</span></button></div><label class="category-select"><span>Category</span><select id="category" aria-label="Animation category"><option value="all">All categories</option></select></label></div>
+      <div class="preset-list" id="preset-list"></div>
+      <div class="library-footer"><span data-icon="sparkles"></span><span>A little motion. A lot of character.</span></div>
+    </aside>
+
+    <section class="preview-column" aria-label="Animation preview">
+      <div class="preview-heading"><div class="breadcrumb">Workspace <span>/</span> <strong id="active-name">Float</strong></div><span class="live-badge"><span class="status-dot"></span> LIVE PREVIEW</span></div>
+      <div class="canvas-shell">
+        <div class="canvas-toolbar"><div class="segmented" id="object-selector" role="group" aria-label="Preview object"><button data-object="shape" class="active" aria-pressed="true"><span data-icon="shapes"></span><span>Shape</span></button><button data-object="card" aria-pressed="false"><span data-icon="card"></span><span>Card</span></button><button data-object="button" aria-pressed="false"><span data-icon="button"></span><span>Button</span></button><button data-object="text" aria-pressed="false"><span data-icon="type"></span><span>Text</span></button></div><button class="icon-button" id="grid-toggle" aria-label="Toggle preview grid" aria-pressed="true" title="Toggle grid"><span data-icon="grid"></span></button></div>
+        <div id="canvas" class="canvas grid" data-background="dark">
+          <span class="canvas-coordinate top-left">X 0 / Y 0</span><span class="canvas-cross" aria-hidden="true"></span>
+          <div id="preview-object" class="preview-object object-shape"><div class="shape-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+          <div class="canvas-caption"><span id="canvas-preset">FLOAT</span><span class="caption-line"></span><span id="canvas-description">A quiet moment of weightlessness.</span></div>
+        </div>
+        <div class="canvas-bottom"><div class="background-controls" role="group" aria-label="Preview background"><span>Background</span><button class="swatch dark active" data-background="dark" title="Dark background" aria-label="Dark background" aria-pressed="true"></button><button class="swatch light" data-background="light" title="Light background" aria-label="Light background" aria-pressed="false"></button><button class="swatch warm" data-background="warm" title="Warm background" aria-label="Warm background" aria-pressed="false"></button><button class="swatch checker" data-background="transparent" title="Transparency grid" aria-label="Transparency grid" aria-pressed="false"></button><label class="custom-background" title="Custom background"><input type="color" id="background-color" value="#29352d" aria-label="Custom preview background"><span>+</span></label></div><span class="canvas-scale">100% <span data-icon="scan"></span></span></div>
+      </div>
+
+      <section class="timeline-panel" aria-label="Playback timeline">
+        <div class="playback-row"><div class="playback-buttons"><button class="icon-button" id="restart" title="Restart (R)" aria-label="Restart animation"><span data-icon="restart"></span></button><button class="play-button" id="play-pause" title="Play or pause (Space)" aria-label="Pause animation"><span data-icon="pause"></span></button><button class="icon-button" id="loop-toggle" title="Toggle infinite loop" aria-label="Toggle infinite loop" aria-pressed="true"><span data-icon="repeat"></span></button></div><div class="time-display"><strong id="current-time">0.00</strong><span>/</span><span id="total-time">2.40 s</span></div><label class="playback-speed"><select id="playback-speed" aria-label="Preview playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× speed</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+        <div class="ruler" id="ruler"><span>0.0s</span><span>0.6s</span><span>1.2s</span><span>1.8s</span><span>2.4s</span></div>
+        <div class="timeline-track"><div class="timeline-clip"><span data-icon="keyframes"></span><span id="track-name">Float</span><span class="clip-end"></span></div><input type="range" id="timeline" min="0" max="1000" value="0" aria-label="Animation playback position"><div class="playhead" id="playhead"></div></div>
+        <div class="timeline-footer"><span><span class="tiny-keyframe"></span> CSS KEYFRAMES</span><span>Drag to scrub <span class="keyboard-hint">SPACE to play / pause</span></span></div>
+      </section>
+      <div class="workspace-note"><span data-icon="code"></span><span>Made for the web. Ready for your next idea.</span><span class="note-right">PURE CSS · NO DEPENDENCIES</span></div>
+    </section>
+
+    <aside class="inspector panel" aria-label="Animation properties">
+      <div class="inspector-heading"><h2>Animation settings</h2><button class="icon-button" id="reset-settings" title="Reset this preset" aria-label="Reset this preset"><span data-icon="reset"></span></button></div>
+      <div class="inspector-scroll">
+        <section class="settings-section"><div class="section-title"><h3>Timing</h3><span data-icon="clock"></span></div>
+          <div class="control"><div class="control-heading"><label for="duration">Duration</label><div class="value-input"><input id="duration-value" type="number" min="0.1" max="20" step="0.1" aria-label="Duration in seconds"><span>s</span></div></div><input type="range" id="duration" min="0.1" max="10" step="0.1" data-setting="duration"></div>
+          <div class="control"><div class="control-heading"><label for="delay">Delay</label><div class="value-input"><input id="delay-value" type="number" min="0" max="20" step="0.1" aria-label="Delay in seconds"><span>s</span></div></div><input type="range" id="delay" min="0" max="5" step="0.1" data-setting="delay"></div>
+          <label class="field-label" for="easing">Timing function</label><select id="easing" data-setting="easing"><option value="ease">Ease</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in out</option><option value="linear">Linear</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Spring · overshoot</option><option value="cubic-bezier(0.76, 0, 0.24, 1)">Smooth · cinematic</option><option value="steps(6, end)">Steps · 6 frames</option><option value="custom">Custom cubic Bézier</option></select>
+          <div class="bezier-custom" id="bezier-custom" hidden><label>X1<input type="number" id="bezier-x1" min="0" max="1" step="0.01" value="0.25"></label><label>Y1<input type="number" id="bezier-y1" min="-3" max="3" step="0.01" value="0.1"></label><label>X2<input type="number" id="bezier-x2" min="0" max="1" step="0.01" value="0.25"></label><label>Y2<input type="number" id="bezier-y2" min="-3" max="3" step="0.01" value="1"></label></div>
+          <div class="easing-preview"><svg viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"><path class="easing-guide" d="M0 42H240M0 2H240"/><path id="easing-curve" d="M0 42 C80 42 160 2 240 2"/></svg><span id="easing-label">ease-in-out</span></div>
+          <div class="two-fields"><div><label class="field-label" for="iterations">Iterations</label><select id="iterations" data-setting="iterations"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option><option value="5">5 times</option><option value="10">10 times</option><option value="infinite">∞ Infinite</option></select></div><div><label class="field-label" for="direction">Direction</label><select id="direction" data-setting="direction"><option value="normal">Normal</option><option value="reverse">Reverse</option><option value="alternate">Alternate</option><option value="alternate-reverse">Alt. reverse</option></select></div></div>
+        </section>
+        <section class="settings-section"><div class="section-title"><h3>Transform</h3><span class="section-meta">FINE-TUNE</span></div><div id="transform-controls"></div><p class="control-note" id="transform-note"></p></section>
+        <section class="settings-section appearance-section"><div class="section-title"><h3>Appearance</h3><span data-icon="palette"></span></div><div class="color-row"><label class="color-field"><input type="color" id="object-color" value="#c4f66a" aria-label="Object color"><span>Object</span><code id="object-color-label">#C4F66A</code></label><label class="color-field"><input type="color" id="text-color" value="#191c18" aria-label="Object text color"><span>Text</span><code id="text-color-label">#191C18</code></label></div><label class="field-label" for="preview-text">Preview text</label><input class="text-field" id="preview-text" maxlength="50" value="Make your move." placeholder="Make your move."></section>
+        <section class="code-section"><div class="section-title"><h3><span data-icon="code"></span> CSS output</h3><button class="text-button" id="copy-css"><span data-icon="copy"></span> Copy</button></div><div class="code-file"><span class="status-dot"></span> animation.css <span>CSS</span></div><pre tabindex="0" aria-label="Generated CSS"><code id="css-output"></code></pre><div class="code-footer"><span>Production-ready. Yours to use.</span><button class="text-button" id="download-css" aria-label="Download CSS"><span data-icon="download"></span></button></div></section>
+      </div>
+    </aside>
+  </main>
+  <footer class="app-footer"><span><span class="status-dot"></span> ALL SYSTEMS IN MOTION</span><span>Designed to move things forward.</span><button id="motion-preference" class="text-button" aria-pressed="false">Reduced motion: off</button></footer>
+  <div id="toast" role="status" class="toast"></div>
+  <dialog id="help-dialog"><div class="dialog-heading"><h2>A few useful shortcuts</h2><button class="icon-button" id="close-help" aria-label="Close shortcuts"><span data-icon="close"></span></button></div><p>Keep your ideas moving.</p><dl><div><dt>Play / pause</dt><dd><kbd>Space</kbd></dd></div><div><dt>Restart animation</dt><dd><kbd>R</kbd></dd></div><div><dt>Find a preset</dt><dd><kbd>/</kbd></dd></div><div><dt>Copy CSS</dt><dd><kbd>Ctrl / ⌘</kbd> <kbd>Shift</kbd> <kbd>C</kbd></dd></div></dl><p class="help-note">Hover effects preview automatically. Exported hover presets run when your component is hovered or focused. Preview speed only affects this workspace.</p></dialog>
+</body>
+</html>
+
